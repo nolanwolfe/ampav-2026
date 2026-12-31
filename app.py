@@ -18,7 +18,7 @@ READERS = {
     "r1": {"id": READER_ID,   "label": "WHITE"},
     "r2": {"id": READER_ID_2, "label": "BLACK"},
 }
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "petitechef")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 BASE_URL = os.environ.get("BASE_URL", "")
 DB_PATH      = os.path.join(os.path.dirname(__file__), "sales.db")
 MENU_PATH    = os.path.join(os.path.dirname(__file__), "menu.json")
@@ -73,7 +73,7 @@ def require_admin(f):
     @wraps(f)
     def decorated(*args, **kwargs):
         auth = request.authorization
-        if not auth or auth.password != ADMIN_PASSWORD:
+        if not ADMIN_PASSWORD or not auth or auth.password != ADMIN_PASSWORD:
             return Response("Unauthorized", 401, {"WWW-Authenticate": 'Basic realm="AmPav Rapport"'})
         return f(*args, **kwargs)
     return decorated
